@@ -4,6 +4,82 @@
 @source '../../storage/framework/views/*.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    /* ── Fonts ───────────────────────────────────────────── */
+    --font-sans: 'Plus Jakarta Sans', 'Inter', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+
+    /* ── Gunadarma Purple ────────────────────────────────── */
+    --color-primary-50:  #f5eefb;
+    --color-primary-100: #e9d8f5;
+    --color-primary-200: #d4b1ec;
+    --color-primary-300: #b87fdf;
+    --color-primary-400: #9d52d0;
+    --color-primary-500: #8330bc;
+    --color-primary-600: #6e22a2;
+    --color-primary-700: #662d91;
+    --color-primary-800: #4e2070;
+    --color-primary-900: #3a1754;
+    --color-primary-950: #26103a;
+}
+
+@layer base {
+    html {
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+    }
+    body {
+        @apply bg-slate-50 text-slate-800;
+    }
+}
+
+@layer components {
+    /* ── Buttons ─────────────────────────────────────────── */
+    .btn-primary {
+        @apply inline-flex items-center gap-2 px-4 py-2.5 rounded-lg
+               bg-primary-700 hover:bg-primary-800 active:bg-primary-900
+               text-white text-sm font-semibold tracking-wide
+               transition-all duration-150 shadow-sm focus-visible:outline-none
+               focus-visible:ring-2 focus-visible:ring-primary-700 focus-visible:ring-offset-2
+               disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none;
+    }
+    .btn-secondary {
+        @apply inline-flex items-center gap-2 px-4 py-2.5 rounded-lg
+               bg-white hover:bg-slate-50 border border-slate-300
+               text-slate-700 text-sm font-semibold tracking-wide
+               transition-all duration-150 shadow-sm focus-visible:outline-none
+               focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2;
+    }
+    .btn-danger {
+        @apply inline-flex items-center gap-2 px-4 py-2.5 rounded-lg
+               bg-rose-600 hover:bg-rose-700 active:bg-rose-800
+               text-white text-sm font-semibold tracking-wide
+               transition-all duration-150 shadow-sm focus-visible:outline-none
+               focus-visible:ring-2 focus-visible:ring-rose-600 focus-visible:ring-offset-2;
+    }
+
+    /* ── Form Inputs ─────────────────────────────────────── */
+    .form-input {
+        @apply w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-white
+               text-sm text-slate-800 placeholder-slate-400
+               focus:outline-none focus:ring-2 focus:ring-primary-700 focus:border-primary-700
+               disabled:bg-slate-100 disabled:text-slate-500 disabled:cursor-not-allowed
+               transition-colors duration-150;
+    }
+    .form-label {
+        @apply block mb-1.5 text-sm font-medium text-slate-700;
+    }
+    .form-error {
+        @apply mt-1 text-xs text-rose-600;
+    }
+
+    /* ── Cards ───────────────────────────────────────────── */
+    .card {
+        @apply bg-white rounded-2xl border border-slate-200 shadow-sm;
+    }
+
+    /* ── Badges ──────────────────────────────────────────── */
+    .badge-green   { @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200; }
+    .badge-amber   { @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 ring-1 ring-amber-200; }
+    .badge-rose    { @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 ring-1 ring-rose-200; }
+    .badge-slate   { @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 ring-1 ring-slate-200; }
+    .badge-purple  { @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-primary-50 text-primary-700 ring-1 ring-primary-200; }
 }
