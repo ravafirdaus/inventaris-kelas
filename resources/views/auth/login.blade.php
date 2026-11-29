@@ -27,7 +27,7 @@
         {{-- Login Card --}}
         <div class="card p-8">
             <h2 class="text-xl font-bold text-slate-800 mb-1">Selamat Datang</h2>
-            <p class="text-slate-500 text-sm mb-6">Masuk menggunakan Email atau NPM/NIP Anda.</p>
+            <p class="text-slate-500 text-sm mb-6">Masuk menggunakan NPM / NIP atau Email Kampus Anda.</p>
 
             {{-- Error Bag --}}
             @if($errors->any())
@@ -48,7 +48,7 @@
 
                 {{-- Login Field --}}
                 <div class="mb-4">
-                    <label for="login" class="form-label">Email Kampus / NPM / NIP</label>
+                    <label for="login" class="form-label">NPM / NIP atau Email</label>
                     <div class="relative">
                         <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
                             <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -60,7 +60,7 @@
                             id="login"
                             name="login"
                             value="{{ old('login') }}"
-                            placeholder="sekdos@kampus.ac.id atau NPM"
+                            placeholder="50421001 atau sekdos@kampus.ac.id"
                             autocomplete="username"
                             autofocus
                             class="form-input pl-10 {{ $errors->has('login') ? 'border-rose-400 focus:ring-rose-400' : '' }}"
@@ -111,6 +111,17 @@
                     Masuk
                 </button>
             </form>
+
+            {{-- Register Link --}}
+            <div class="mt-6 pt-5 border-t border-slate-100 text-center">
+                <p class="text-sm text-slate-600 mb-2">Mahasiswa baru?</p>
+                <a href="{{ route('register') }}"
+                   class="inline-flex items-center justify-center gap-1.5 w-full py-2.5 px-4 rounded-lg
+                          border border-primary-200 bg-primary-50/70 text-primary-700 hover:bg-primary-100
+                          text-sm font-semibold transition-colors">
+                    Daftar Akun di sini
+                </a>
+            </div>
         </div>
 
         <p class="text-center text-xs text-slate-400 mt-6">

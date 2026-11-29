@@ -24,7 +24,7 @@ class LoginController extends Controller
      */
     public function login(LoginRequest $request): RedirectResponse
     {
-        $login = $request->input('login');
+        $login    = trim($request->input('login'));
         $password = $request->input('password');
 
         // Tentukan field: jika mengandung @ → email, selain itu → npm_or_nip
@@ -38,7 +38,7 @@ class LoginController extends Controller
         if (! Auth::attempt($credentials, $request->boolean('remember'))) {
             return back()
                 ->withInput($request->only('login', 'remember'))
-                ->withErrors(['login' => 'Email/NPM/NIP atau password salah.']);
+                ->withErrors(['login' => 'NPM / NIP / Email atau password salah.']);
         }
 
         $request->session()->regenerate();
